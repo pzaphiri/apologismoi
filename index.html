@@ -95,7 +95,7 @@ if(location.hostname.endsWith('github.io')||location.hostname==='127.0.0.1')A.fo
  const r=a.href.split('/').filter(Boolean).pop();
  fetch('../'+r+'/data.json').then(x=>{if(!x.ok)throw 0;return x.json()}).then(d=>{
   const I=d.items[0].n?[...d.items].sort((x,y)=>x.n-y.n):d.items,m=I.map(i=>i.s==='Υλοποιήθηκε'?'y':i.s==='Μερικώς'?'m':i.s==='Διαρκής'?'c':'n').join('');
-  draw(k,m);a.querySelector('.fig strong').textContent='≈'+Math.round(I.reduce((s,i)=>s+i.pc,0)/I.length)+'%';
+  draw(k,m);a.querySelector('.fig strong').textContent='≈'+Math.round(I.reduce((s,i)=>s+(Number(i.pc)||0),0)/I.length)+'%';
   const c=a.querySelector('.cnt');let j=0;c.textContent=c.textContent.replace(/\d+/g,()=>[m.split('y').length-1,I.length][j++]);
  }).catch(()=>{})});
 }
