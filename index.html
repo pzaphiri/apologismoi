@@ -50,7 +50,7 @@ main{padding-top:0}
 </style>
 <main class="band"><div class="wrap">
 <div class="cards">
-<a href="https://pzaphiri.github.io/apologismos-2019/"><span class="per">2020-2023</span><h2>Πρόγραμμα Ανάπτυξης 2019</h2><p class="de">«Κτίζουμε μαζί το Πανεπιστήμιο που θέλουμε»: οι δεσμεύσεις του Νοεμβρίου 2019.</p><div class="mos" aria-hidden="true"></div><p class="fig"><strong>≈95%</strong><span>συνολική υλοποίηση</span></p><p class="cnt">75 από τις 83 δεσμεύσεις υλοποιήθηκαν</p><span class="go">Δείτε τις δεσμεύσεις</span></a>
+<a href="https://pzaphiri.github.io/apologismos-2019/"><span class="per">Πρόγραμμα Ανάπτυξης 2019</span><h2>Κτίζουμε μαζί το Πανεπιστήμιο που θέλουμε</h2><p class="de">Οι δεσμεύσεις του Νοεμβρίου 2019.</p><div class="mos" aria-hidden="true"></div><p class="fig"><strong>≈95%</strong><span>συνολική υλοποίηση</span></p><p class="cnt">75 από τις 83 δεσμεύσεις υλοποιήθηκαν</p><span class="go">Δείτε τις δεσμεύσεις</span></a>
 <a href="https://pzaphiri.github.io/apologismos-stratigikou-2020-2024/"><span class="per">2020-2024</span><h2>Στρατηγικός Προγραμματισμός 2020-2024</h2><p class="de">Το πρώτο Σχέδιο της περιόδου, με τέσσερις πυλώνες.</p><div class="mos" aria-hidden="true"></div><p class="fig"><strong>≈95%</strong><span>συνολική υλοποίηση</span></p><p class="cnt">78 από τις 91 δράσεις υλοποιήθηκαν</p><span class="go">Δείτε τις δράσεις</span></a>
 <a href="https://pzaphiri.github.io/apologismos-stratigikou-2023-2030/"><span class="per">2023-2030</span><h2>Στρατηγικός Προγραμματισμός 2023-2030</h2><p class="de">Το Σχέδιο που εφαρμόζεται σήμερα, με έξι πυλώνες και ορίζοντα το 2030.</p><div class="mos" aria-hidden="true"></div><p class="fig"><strong>≈88%</strong><span>συνολική υλοποίηση</span></p><p class="cnt">119 από τις 168 ενέργειες υλοποιήθηκαν</p><span class="go">Δείτε τις ενέργειες</span></a>
 </div>
@@ -122,7 +122,7 @@ const base=["yyyyyyyymyyyyyymyyyyyyyyyyyyyyyyyyyyymyyyyyyyyyyyyyyyyyyyymyyyyyyym
 const draw=(k,m)=>A[k].querySelector('.mos').innerHTML=[...m].map(c=>`<i class="${c}"></i>`).join('');
 base.forEach((m,k)=>draw(k,m));
 // Στο GitHub Pages οι αριθμοί διαβάζονται απευθείας από τους τρεις απολογισμούς.
-if(location.hostname.endsWith('github.io')||location.hostname==='127.0.0.1')A.forEach((a,k)=>{
+if(location.hostname.endsWith('github.io')||location.hostname.endsWith('zaphiris.org')||location.hostname==='127.0.0.1')A.forEach((a,k)=>{
  const r=a.href.split('/').filter(Boolean).pop();
  fetch('../'+r+'/data.json').then(x=>{if(!x.ok)throw 0;return x.json()}).then(d=>{
   const I=d.items[0].n?[...d.items].sort((x,y)=>x.n-y.n):d.items,m=I.map(i=>i.s==='Υλοποιήθηκε'?'y':i.s==='Μερικώς'?'m':i.s==='Διαρκής'?'c':'n').join('');
