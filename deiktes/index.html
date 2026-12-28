@@ -172,8 +172,10 @@
 <script>(()=>{
 /* στατική έκδοση: όλα τα δεδομένα είναι μέσα στη σελίδα, οι επιλογές μένουν στον περιηγητή */
 const DATA=window.__KPI_DATA;delete window.__KPI_DATA;
-const LK='tepak-kpi-layout';
-let layoutRow={};try{layoutRow=JSON.parse(localStorage.getItem(LK)||'{}')||{};}catch(e){}
+/* προκαθορισμένη διάταξη· νέα διάταξη = νέος αριθμός στο LK */
+const LK='tepak-kpi-layout-2';
+const LAY0={hide:'poleis,c-s0',add:'D5,E9,S5,S7,S8,S13a,S13b',size:'D5:s,S5:s,E9:s,S7:s,S8:s,S13a:s,S13b:s,proypologismos:m',order:'S0,poleisola,meli,S3,S4,H8,Y1,E2,D2,E11,Y8,D5,S13,E9,S5,H11,S7,S8,S13a,S13b,poleis,prosopiko,proypologismos'};
+let layoutRow=LAY0;try{layoutRow=JSON.parse(localStorage.getItem(LK))||LAY0;}catch(e){}
 const dash=(()=>{
   const css=getComputedStyle(document.documentElement),draws=new Map(),calcs=new Map(),on=[],seen=new WeakMap(),err=new Set();
   const data=id=>{
@@ -513,7 +515,7 @@ function edit(m){ /* '' κλειστό, 'pick' λίστα, 'move' μόνο με�
 pickBtn.addEventListener('click',()=>edit(pickBox.hidden?'pick':''));
 moveBtn.addEventListener('click',()=>edit(hint.hidden?'move':''));
 document.getElementById('telos').addEventListener('click',()=>{edit('');pickBtn.focus({preventScroll:true});home.scrollIntoView();});
-document.getElementById('arxiki').addEventListener('click',()=>{lay.hide.clear();lay.add=[];lay.size={};lay.order=[];paint();store();});
+document.getElementById('arxiki').addEventListener('click',()=>{lay.hide=new Set(words(LAY0.hide));lay.add=words(LAY0.add);lay.size=sizes(LAY0.size);lay.order=words(LAY0.order);paint();store();});
 qa('[data-f=pick]').forEach(i=>i.addEventListener('input',()=>{pq=i.value;dash.draw('picker');}));
 
 /* πλήρης οθόνη: το ίδιο γράφημα ξανασχεδιάζεται σε όλο το ύψος της σελίδας */
