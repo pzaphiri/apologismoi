@@ -88,7 +88,7 @@ main{padding-top:0}
 <footer class="band"><div class="wrap"><p>Τεχνολογικό Πανεπιστήμιο Κύπρου · Γραφείο Πρύτανη</p></div></footer>
 <script>
 {
-const base=["yyyyyyyy2yyyyyy2yyyyyyyyyyyyyyyyyyyyy1yyyyyyyyyyyyyyyyyyyy2yyyyyyy1yyy1yyy1yyyyyyy2","yyyyyyyyyyy2yyy1yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy2yyy2yyyy1yyyyyyyyyyyyyyyyyyyy2yyyyyyy2y","1yyyy2yyyy2yyyyyyyyyyyyyyyyyyy1yyyyyyyyyy1yyyyyyyyyy1y211yyyyy2yyy1yyyyyyyyyyyyyyyyyyyyyyyyy1yyyyyyyyyyyyy2yyyyy2y11yy1yyyyyyyyyyyy1yyy1yy222yyyyyy11y21y1yyy2yyyyyy1211"],A=[...document.querySelectorAll('.cards a')];
+const base=["yyyyyyyy2yyyyyy2yyyyyyyyyyyyyyyyyyyyy1yyyyyyyyyyyyyyyyyyyy2yyyyyyy1yyy1yyy1yyyyyyy2","yyyyyyyyyyy2yyy1yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy2yyy2yyyy1yyyyyyyyyyyyyyyyyyyy2yyyyyyy2y","1yyyy2yyyy2yyyyyyyyyyyyyyyyyyy1yyyyyyyyyy1yyyyyyyyyy1y211yyyyy2yyy1yyyyyyyyyyyyyyyyyyyyyyyyy1yyyyyyyyyyyyy2yyyyy2y11yy1yyyyyyyyyyyy1yyy1yy222yyyyyy12y21y1yyy2yyyyyy1211"],A=[...document.querySelectorAll('.cards a')];
 const draw=(k,m)=>A[k].querySelector('.mos').innerHTML=[...m].map(c=>`<i class="${/\d/.test(c)?'b'+c:c}"></i>`).join('');
 base.forEach((m,k)=>draw(k,m));
 // Στο GitHub Pages οι αριθμοί διαβάζονται απευθείας από τους τρεις απολογισμούς.
