@@ -63,7 +63,7 @@ main{padding-top:0}
 .tl{position:relative;display:grid;gap:12px;padding-bottom:34px}
 .tl a{display:flex;align-items:center;min-height:52px;margin-left:calc(var(--a)/11*100%);width:calc(var(--w)/11*100%);border-radius:10px;padding:6px 14px;background:var(--skyd);color:light-dark(#fff,#0b1726);font-weight:600;line-height:1.25;text-decoration:none}
 .tl a:hover{text-decoration:underline}
-.tl u{position:absolute;top:-10px;bottom:28px;left:calc(6.95/11*100%);width:3px;background:var(--or)}
+.tl u{position:absolute;top:-10px;bottom:28px;left:calc(var(--t,7)/11*100%);width:3px;background:var(--or)}
 .tl u::before{content:"Σήμερα";position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-weight:600;font-size:14px;color:var(--ink)}
 .yr{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:repeat(11,1fr);font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:4px}
 @media(max-width:700px){.tl a{font-size:14px;padding:6px 9px;position:relative;z-index:1}.yr span:nth-child(even){visibility:hidden}}
@@ -82,7 +82,7 @@ main{padding-top:0}
 <style>.how .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 48px;margin-top:20px}.how p{max-width:62ch}</style>
 <section class="band how"><div class="wrap"><h2>Πώς διαβάζονται</h2><div class="cols">
 <p>Κάθε τετράγωνο είναι μία δέσμευση, δράση ή ενέργεια. Σε κάθε απολογισμό μπορείτε να αναζητήσετε, να φιλτράρετε ανά πυλώνα και να διαβάσετε το αρχικό κείμενο και τι έγινε. Όσα έχουν αρχίσει, αλλά δεν αναμένεται να ολοκληρωθούν έως το τέλος του 2027 και θα συνεχιστούν μετά, είναι στην κατηγορία «Μακροπρόθεσμη». Τα υπόλοιπα ανοικτά είναι στην κατηγορία «Εκκρεμεί».</p>
-<p>Η συνολική υλοποίηση είναι ο μέσος όρος όλων των στοιχείων κάθε απολογισμού. Τα ποσοστά είναι εκτιμήσεις, με στοιχεία έως τον Δεκέμβριο 2026.</p>
+<p>Η συνολική υλοποίηση είναι ο μέσος όρος όλων των στοιχείων κάθε απολογισμού. Τα ποσοστά είναι εκτιμήσεις, με στοιχεία έως <span id="eos">την 1η Ιανουαρίου 2027</span>.</p>
 </div></div></section>
 
 <script>
@@ -90,10 +90,18 @@ main{padding-top:0}
 const base=["yyyyyyyyoyyyyyypyyyyyyyyyyyyyyyyyyyyypyyyyyyyyyyyyyyyyyyyypyyyyyyyoyyypyyyoyyyyyyyy","yyyyyyyyyyyoyyyoyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyypyyyoyyyypyyyyyyyyyyyyyyyyyyyypyyyyyyyoy","pyyyypyyyyoyyyyyyyyyyyyyyyyyyypyyyyyyyyyypyyyyyyyyyyoyppoyyyyypyyypyyyyyyyyyyyyyyyyyyyyyyyyyoyyyyyyyyyyyyyoyyyyypyppyyoyyyyyyyyyyyyyyyyoyyopoyyyyyyopypoyoyyyoyyyyyyppop"],A=[...document.querySelectorAll('.cards a')];
 const draw=(k,m)=>A[k].querySelector('.mos').innerHTML=[...m].map(c=>`<i class="${c}"></i>`).join('');
 base.forEach((m,k)=>draw(k,m));
+// Γραμμή «Σήμερα»: θέση με βάση την ημερομηνία του επισκέπτη, σε άξονα 11 ετών από το 2020.
+const now=new Date(),y=now.getFullYear(),y0=new Date(y,0,1);
+document.querySelector('.tl u').style.setProperty('--t',Math.min(11,Math.max(0,y-2020+(now-y0)/(new Date(y+1,0,1)-y0))));
+// «έως …»: η πιο πρόσφατη δημοσίευση των τριών απολογισμών (Last-Modified), σε ώρα Κύπρου.
+let last=0;
+const eos=h=>{const t=Date.parse(h);if(!(t>last))return;last=t;
+ const s=new Intl.DateTimeFormat('el',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Nicosia'}).format(t);
+ document.getElementById('eos').textContent=/^1\s/.test(s)?'την 1η'+s.slice(1):'τις '+s};
 // Στο GitHub Pages οι αριθμοί διαβάζονται απευθείας από τους τρεις απολογισμούς.
 if(location.hostname.endsWith('github.io')||location.hostname.endsWith('zaphiris.org')||location.hostname==='127.0.0.1')A.forEach((a,k)=>{
  const r=a.href.split('/').filter(Boolean).pop();
- fetch('../'+r+'/data.json').then(x=>{if(!x.ok)throw 0;return x.json()}).then(d=>{
+ fetch('../'+r+'/data.json').then(x=>{if(!x.ok)throw 0;eos(x.headers.get('last-modified'));return x.json()}).then(d=>{
   const I=d.items[0].n?[...d.items].sort((x,y)=>x.n-y.n):d.items,m=I.map(i=>i.s==='Υλοποιήθηκε'?'y':i.s==='Μακροπρόθεσμη'?'o':'p').join('');
   draw(k,m);a.querySelector('.fig strong').textContent='≈'+Math.round(I.reduce((s,i)=>s+(Number(i.pc)||0),0)/I.length)+'%';
   const c=a.querySelector('.cnt');let j=0;c.textContent=c.textContent.replace(/\d+/g,()=>[m.split('y').length-1,I.length][j++]);
