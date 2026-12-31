@@ -88,7 +88,7 @@ main{padding-top:0}
 <footer class="band"><div class="wrap"><p>Τεχνολογικό Πανεπιστήμιο Κύπρου · Γραφείο Πρύτανη</p></div></footer>
 <script>
 {
-const base=["yyyyyyyyoyyyyyy2yyyyyyyyyyyyyyyyyyyyy1yyyyyyyyyyyyyyyyyyyy2yyyyyyyoyyy1yyy1yyyyyyyo","yyyyyyyyyyyoyyyoyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy2yyyoyyyy1yyyyyyyyyyyyyyyyyyyy2yyyyyyyoy","2yyyy2yyyyoyyyyyyyyyyyyyyyyyyy2yyyyyyyyyyoyyyyyyyyyyoy21oyyyyy2yyy1yyyyyyyyyyyyyyyyyyyyyyyyyoyyyyyyyyyyyyyoyyyyy2y11yyoyyyyyyyyyyyyoyyyoyyo2oyyyyyyo2y2oyoyyyoyyyyyy12o1"],A=[...document.querySelectorAll('.cards a')];
+const base=["yyyyyyyyoyyyyyy2yyyyyyyyyyyyyyyyyyyyy1yyyyyyyyyyyyyyyyyyyy2yyyyyyyoyyy1yyy1yyyyyyyo","yyyyyyyyyyyoyyyoyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy2yyyoyyyy1yyyyyyyyyyyyyyyyyyyy2yyyyyyyoy","2yyyy2yyyyoyyyyyyyyyyyyyyyyyyy2yyyyyyyyyy2yyyyyyyyyyoy21oyyyyy2yyy1yyyyyyyyyyyyyyyyyyyyyyyyyoyyyyyyyyyyyyyoyyyyy2y11yyoyyyyyyyyyyyyoyyyoyyo2oyyyyyyo2y2oyoyyyoyyyyyy12o1"],A=[...document.querySelectorAll('.cards a')];
 const draw=(k,m)=>A[k].querySelector('.mos').innerHTML=[...m].map(c=>`<i class="${/\d/.test(c)?'b'+c:c}"></i>`).join('');
 base.forEach((m,k)=>draw(k,m));
 // Στο GitHub Pages οι αριθμοί διαβάζονται απευθείας από τους τρεις απολογισμούς.
