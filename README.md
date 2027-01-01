@@ -8,4 +8,4 @@
 
 Στο GitHub Pages οι αριθμοί διαβάζονται αυτόματα από το `data.json` κάθε απολογισμού.
 
-Η ενότητα «Δύο έργα σε τρισδιάστατο μοντέλο» οδηγεί στα [zaphiris.org/larnaka](https://zaphiris.org/larnaka/) και [zaphiris.org/kliniki](https://zaphiris.org/kliniki/). Οι εικόνες της είναι οι `larnaka.jpg` και `kliniki.jpg`.
+Η ενότητα «Τρία κτίρια του ΤΕΠΑΚ από κοντά» οδηγεί στα [zaphiris.org/larnaka](https://zaphiris.org/larnaka/), [zaphiris.org/kliniki](https://zaphiris.org/kliniki/) και στην [πρόταση των Fereos Architects και Petras Architecture](https://www.fereos.net/project/tepak-department-of-multimedia-and-graphic-arts/). Εικόνες: `larnaka.jpg`, `kliniki.jpg`, `polymesa.jpg` (απεικόνιση: Petras Architecture και Viet Nguyen).
