@@ -8,4 +8,4 @@
 
 Στο GitHub Pages οι αριθμοί διαβάζονται αυτόματα από το `data.json` κάθε απολογισμού.
 
-Η ενότητα «Τρία κτίρια του ΤΕΠΑΚ από κοντά» οδηγεί στα [zaphiris.org/larnaka](https://zaphiris.org/larnaka/), [zaphiris.org/kliniki](https://zaphiris.org/kliniki/) και στην [πρόταση των Fereos Architects και Petras Architecture](https://www.fereos.net/project/tepak-department-of-multimedia-and-graphic-arts/). Εικόνες: `larnaka.jpg`, `kliniki.jpg`, `polymesa.jpg` (απεικόνιση: Petras Architecture και Viet Nguyen).
+Η ενότητα «Τα κτίρια του ΤΕΠΑΚ από κοντά» (`#montela`) έχει επτά κάρτες. Η Λάρνακα και η Κλινική ανοίγουν τα τρισδιάστατα μοντέλα στο zaphiris.org, οι υπόλοιπες τη σελίδα του έργου στους μελετητές. Οι δημιουργοί των εικόνων αναφέρονται κάτω από τις κάρτες.
